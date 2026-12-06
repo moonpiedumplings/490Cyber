@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import AppShell from './components/AppShell'
 import MatrixRain from './components/MatrixRain'
-import { getCurrentUser, saveProfile } from './lib/currentUser'
-import { ROUTES, useHashRoute } from './lib/router'
+import { getCurrentUser } from './lib/currentUser'
+import { ROUTES, navigate, useHashRoute } from './lib/router'
 import SettingsProvider from './lib/SettingsProvider'
 import MainPage from './pages/MainPage'
 import ProfilePage from './pages/ProfilePage'
@@ -39,11 +39,46 @@ function LoginPage() {
 
 // Routes (hash-based for now):
 //   #/         login
-//   #/range    main dashboard
+//   #/range    main page (terraform editor, settings + profile buttons)
 //   #/profile  profile page
 function App() {
   const path = useHashRoute()
   const [user, setUser] = useState(getCurrentUser)
+  const [loading, setLoading] = useState(true)
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/logout/', { credentials: 'include' })
+    } finally {
+      setUser(null)
+      navigate(ROUTES.login)
+    }
+  }
+
+  useEffect(() => {
+    fetch('/api/me/', { credentials: 'include' })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.authenticated) {
+          setUser(data)
+          if (window.location.hash === '' || window.location.hash === '#/') {
+            navigate(ROUTES.range)
+          }
+        } else {
+          setUser(null)
+        }
+      })
+      .catch(() => {
+        setUser(null)
+      })
+      .finally(() => {
+        setLoading(false)
+      })
+  }, [])
+
+  if (loading) {
+    return <div className="loading-screen">Loading range...</div>
+  }
 
   if (path !== ROUTES.range && path !== ROUTES.profile) {
     return <LoginPage />
@@ -55,7 +90,8 @@ function App() {
         {path === ROUTES.profile ? (
           <ProfilePage
             user={user}
-            onUpdateProfile={(changes) => setUser(saveProfile(changes))}
+            onUpdateProfile={(changes) => setUser({ ...user, ...changes })}
+            onLogout={handleLogout}
           />
         ) : (
           <MainPage user={user} />
