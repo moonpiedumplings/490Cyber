@@ -9,7 +9,7 @@ export default function MainPage({ user }) {
 
   if (activeView === 'range') {
     return (
-      <div className="main-page">
+      <main className="main-page">
         <button
           className="back-link"
           type="button"
@@ -25,13 +25,13 @@ export default function MainPage({ user }) {
         </div>
 
         <TerraformEditor />
-      </div>
+      </main>
     )
   }
 
   if (activeView === 'leaderboard') {
     return (
-      <div className="main-page">
+      <main className="main-page">
         <button
           className="back-link"
           type="button"
@@ -59,12 +59,12 @@ export default function MainPage({ user }) {
           </div>
           <p>Leaderboard data will appear here when scoring is connected.</p>
         </section>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="main-page">
+    <main className="main-page">
       <div className="page-intro">
         <div className="brand-accent" aria-hidden="true" />
         <h1>Welcome back, {firstName}</h1>
@@ -96,13 +96,13 @@ export default function MainPage({ user }) {
           <span className="feature-action">View leaderboard →</span>
         </button>
 
-                <button className="feature-card" type="button">
+        <button className="feature-card" type="button">
           <span className="feature-label">Administration</span>
           <h2>Admin</h2>
           <p>Manage users, ranges, and platform settings.</p>
           <span className="feature-action">Open admin →</span>
         </button>
       </section>
-    </div>
+    </main>
   )
 }
