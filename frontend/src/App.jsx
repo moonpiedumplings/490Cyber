@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import AppShell from './components/AppShell'
 import MatrixRain from './components/MatrixRain'
-import { getCurrentUser } from './lib/currentUser'
+import { getCurrentUser, saveProfile } from './lib/currentUser'
 import { ROUTES, navigate, useHashRoute } from './lib/router'
 import SettingsProvider from './lib/SettingsProvider'
 import MainPage from './pages/MainPage'
@@ -45,6 +45,11 @@ function App() {
   const path = useHashRoute()
   const [user, setUser] = useState(getCurrentUser)
   const [loading, setLoading] = useState(true)
+
+  const handleUpdateProfile = (changes) => {
+    saveProfile(changes)
+    setUser((currentUser) => ({ ...currentUser, ...changes }))
+  }
 
   const handleLogout = async () => {
     try {
@@ -90,7 +95,7 @@ function App() {
         {path === ROUTES.profile ? (
           <ProfilePage
             user={user}
-            onUpdateProfile={(changes) => setUser({ ...user, ...changes })}
+            onUpdateProfile={handleUpdateProfile}
             onLogout={handleLogout}
           />
         ) : (
