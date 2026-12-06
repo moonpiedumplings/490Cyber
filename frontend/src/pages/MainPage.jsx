@@ -95,6 +95,13 @@ export default function MainPage({ user }) {
           <p>See player rankings and scores.</p>
           <span className="feature-action">View leaderboard →</span>
         </button>
+
+        <button className="feature-card" type="button">
+          <span className="feature-label">Administration</span>
+          <h2>Admin</h2>
+          <p>Manage users, ranges, and platform settings.</p>
+          <span className="feature-action">Open admin →</span>
+        </button>
       </section>
     </main>
   )
