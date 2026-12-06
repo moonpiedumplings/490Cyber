@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LOGOUT_URL, initialsFor } from '../lib/currentUser'
+import { initialsFor } from '../lib/currentUser'
 import { ROUTES, navigate } from '../lib/router'
 import './ProfilePage.css'
 

@@ -73,7 +73,7 @@ def home(request):
 def me_view(request):
     if not request.user.is_authenticated:
         return JsonResponse({"authenticated": False}, status=200)
-    
+
     return JsonResponse({
         "authenticated": True,
         "username": request.user.username,
