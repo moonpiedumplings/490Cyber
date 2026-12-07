@@ -4,12 +4,14 @@ services:
     working_dir: /app
     volumes:
       - ./backend:/app
-    ports:
-      - "8000:8000"
+    network_mode: host
+    # ports:
+    #   - "8000:8000"
     environment:
       - OIDC_CLIENT_ID=Mock-ID
       - OIDC_CLIENT_SECRET=Mock-Secret
-      - "OIDC_ISSUER=http://${OIDC_HOST:?Set OIDC_HOST in .env}:8080/default"
+      - OIDC_ISSUER=http://localhost:8080/default
+      - POSTGRES_HOST=localhost
     command: >-
       sh -c "pip install --no-cache-dir 'Django>=6.1,<6.2' authlib requests psycopg[binary] &&
       python manage.py migrate &&
@@ -21,8 +23,9 @@ services:
     volumes:
       - ./frontend:/app
       - frontend_node_modules:/app/node_modules
-    ports:
-      - "5173:5173"
+    network_mode: host
+    # ports:
+    #   - "5173:5173"
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
 
   postgres:
@@ -31,15 +34,17 @@ services:
       POSTGRES_DB: app
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
-    ports:
-      - "5432:5432"
+    network_mode: host
+    # ports:
+    #   - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
   mock-oidc:
     image: ghcr.io/meigma/mock-oidc:v0.1.1
-    ports:
-      - "8080:8080"
+    network_mode: host
+    # ports:
+    #   - "8080:8080"
 
 volumes:
   frontend_node_modules:
